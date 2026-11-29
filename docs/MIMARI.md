@@ -24,7 +24,7 @@ test/                           node:test; ağa ve ücretli servise dokunmaz
 |---|---|
 | İş açma ve yönetim | `yeni-is.js`, `kaynak-dene.js`, `kapi.js` (yayın kapısı), `surum.js` (sürüm), `lib/guncelle.js` |
 | Senaryo | `senaryo-yaz.js`, `senaryo-claude.js`, `ai-kalip-kontrol.js`, `diksiyon.js`, `trend-ara.js`, `baslik-analiz.js`, `viral-analiz.js` |
-| Görsel / video kaynağı | `gorsel-bul.js`, `gorsel-cek.js`, `gorsel-uret.js`, `video-bul.js`, `model-bul.js` (3B), `portre-cek.js` |
+| Görsel / video kaynağı | `gorsel-bul.js`, `gorsel-cek.js`, `gorsel-uret.js`, `video-bul.js`, `model-bul.js` (3B), `portre-cek.js`, `veri-kart.js` (kodla çizilen veri grafiği) |
 | Ses | `seslendir.js`, `video-seslendir.js`, `altyazi-cevir.js`, `geri-sayim.js` |
 | Kurgu ve çıktı | `video-yap.js`, `kapak-yap.js`, `formul-kart.js`, `prompt-kart.js`, `yayin-paketi.js`, `marka-yap.js`, `shorts-kes.cjs`, `kesit-bul.cjs`, `toplu-uret*.cjs` |
 | AI klip hatları | `studyo.js` (AI Stüdyo), `film.js` (karakterli dizi), `vidiq-klip.js`, `klip-yerlestir.js`, `dudak-fal.js`, `dudak-musetalk.js` |

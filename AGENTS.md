@@ -130,6 +130,34 @@ node gorsel-bul.js <is> --sahne 3 --ara "far side of the moon"
 
 İstersen sahnelere stok video klibi ekle (`PEXELS_KEY` ya da `PIXABAY_KEY` varsa): `node video-bul.js <is>`, sonra `node video-yap.js <is>`; anahtar yoksa açık bir mesajla durur. Görüntü okuyabiliyorsan `Visuals/NNN-*/01.jpg` dosyalarına bak. Tüm videoyu yeniden kurmak için `video-yap.js <is> --yeniden`.
 
+**VERİ KARTI (bar chart) — karşılaştırma/veri videoları için:** Konu "hangi ülke/en fazla/karşılaştırma" ise stok fotoğraf yerine
+**kodla çizilmiş grafik** kullan: `node veri-kart.js <is>`. Tamamen yerel ve bedava (ffmpeg); stok görsel indirmez, lisans/atıf yoktur.
+`konu.json > "veriler"` listesinden üretir:
+
+```json
+"veriler": [{ "n": "gdp", "ust": "GDP per capita", "alt": "2023 · IMF", "birim": "$",
+  "paragraflar": [1, 4], "kare": 6,
+  "veriler": [{ "etiket": "Luxembourg", "deger": 128820 }, { "etiket": "Ireland", "deger": 106500 }] }]
+```
+
+- `paragraflar` (1-based, kapali) bu kartın anlattığı paragraf aralığıdır; **senaryoyla birebir eşleşmelidir**.
+  Sahnenin süresi anlatımın gerçek zamanından gelir, kart kareleri o süreye eşit bölünür (bar chart race hissi).
+- `veriler` içinde `seri: {"2000": 46450, "2023": 128820}` varsa kareler **yıllara** göre olur (sıra değişir).
+- `mod: "tek"` (varsayılan) sahnenin stok görsellerini kaldırır; `"once"` kartı önde, stokları arkada bırakır.
+- Kart kareleri `Visuals/<sahne>/90-veri-<n>-<kk>.jpg` yazılır ve `manifest.json`'a "kaynak: veri-kart" olarak girilir.
+- **Sıra:** senaryo → `seslendir.js` → `veri-kart.js` → `video-yap.js`. `gorsel-bul.js`'i çalıştırmak zorunda değilsin;
+  çalıştırırsan kart yine de sahnenin başına geçer.
+- Sayılar kaynaktan birebir gelir: **yuvarlama yapma** (ondalıklı değer 2 basamakla yazılır), kaynağı `alt` alanına yaz.
+- **Veri kartlı videoda `konu.json > "efekt": "yavas"` yaz** (en fazla %8 yakınlaştırma). "hizli"/"kaydir" kırpımı
+  değer metnini ve yıl rozetini keser; `veri-kart.js` bu durumda uyarı verir.
+- **Paragraf kapsaması:** render, kart karelerini anlatımın gerçek zamanına bağlar; bunun için manifest'teki
+  paragraflar `0..N-1`'i **kesintisiz ve her biri tam bir kez** kapsamalı. `veri-kart.js` bunu kendisi garanti eder:
+  kartın kapladığı paragraftaki eski stok sahnesini kaldırır (klasörü `_kart-degistirildi-<damga>-…` arşivine taşınır),
+  kartla kapsanmayan paragraflar için **yer tutucu sahne** (`NNN-bekliyor`, görselsiz) yazar.
+  → Böylece sonraki `gorsel-bul.js` çalıştırması manifesti "eşleşmiyor" sayıp arşivleyip **kartları silmez**.
+- İki kartın `paragraflar` aralıkları örtüşürse `veri-kart.js` hata verir (çıkış 2) — örtüşme zaman çizelgesini bozar.
+- Yer tutucu sahneleri doldurmak için: `node gorsel-bul.js <is> --sahne <no>` (kart klasörü korunur, stok görsel oraya yazılır).
+
 **Hata olursa** (mesaj Türkçe ve çözümü söyler): çıkış `3` (ağ/servis) → 30 sn bekleyip aynı komutu en çok 2 kez yeniden çalış, ilerleme korunur;
 `4` (yetersiz sonuç) → mesajdaki çözümü uygula (görsel azsa `--sahne N --ara`; paragraf düştüyse `seslendir.js`'i yeniden çalıştır);
 `2` (girdi/ayar) → dosyayı düzelt; `5` disk ya da bellek; `6` aynı iş zaten çalışıyor; `7` maliyet sınırı. Tam liste: `README.md` "Panelsiz kullanım".
