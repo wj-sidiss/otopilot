@@ -327,7 +327,8 @@ async function uret(is, dizin, secenek) {
       par = (s.paragraflar || []).slice();
     } else {
       const ar = Array.isArray(kart.paragraflar) ? kart.paragraflar : null;
-      if (!ar || ar.length < 2)
+      // [ilk] ya da [ilk, son] — sema artan sirayi ve 1'den baslamayi zaten denetler.
+      if (!ar || !ar.length)
         throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "]: 'paragraflar' (1-based aralık: [ilk, son]) ya da 'hedef' (sahne klasörü) gerekli.",
           { cikis: CIKIS.GIRDI, cozum: "Örn: \"paragraflar\": [1, 4] — bu kart 1'den 4. paragrafa kadar anlatılır." });
       const a = Math.max(1, Math.floor(Number(ar[0]))), b = Math.max(a, Math.floor(Number(ar[ar.length - 1])));

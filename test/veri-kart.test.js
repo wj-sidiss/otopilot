@@ -332,6 +332,18 @@ test("veri-kart.js CLI: idempotans — ikinci calistirma kare ve manifest sayisi
   assert.deepEqual(m1.sahneler.map(s => s.paragraflar), m2.sahneler.map(s => s.paragraflar), "paragraf eslesmesi ayni kalmali");
 });
 
+test("veri-kart.js CLI: tek paragraflik aralik [1] de gecerli (sema ile tutarli)", () => {
+  // sema [1] listesini kabul ediyor; runtime da kabul etmeli (onceki surum 'paragraflar gerekli' hatasi veriyordu)
+  const d = isKur("veri13", { baslik_en: "X", format: "long", veriler: [{ n: "tek", ust: "Tek",
+    paragraflar: [1], veriler: [{ etiket: "A", deger: 1 }] }] }, ["Bir."]);
+  const r = betik("veri-kart.js", ["veri13"]);
+  assert.equal(r.kod, 0, "tek paragraflik aralik kabul edilmeli: " + r.err);
+  const m = JSON.parse(fs.readFileSync(path.join(d, "Visuals", "manifest.json"), "utf8"));
+  const s = m.sahneler.find(x => /veri-tek/.test(x.klasor));
+  assert.ok(s, "kart sahnesi manifestte olmali");
+  assert.deepEqual(s.paragraflar, [0], "tek paragraf kapsanmis olmali");
+});
+
 test("karePlanlari (saf): karisik satirlar hata; bos yil anahtari elenir; negatif deger reddedilir", () => {
   assert.throws(() => VK.karePlanlari({ veriler: [
     { etiket: "A", seri: { "2000": 10 } }, { etiket: "B", deger: 5 },
