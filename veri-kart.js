@@ -96,7 +96,19 @@ function karePlanlari(kart) {
     throw new OrtakHata("konu_gecersiz", "veriler[" + (kart.no || 0) + "].veriler: en az bir satır (etiket + deger) olmalı.",
       { cikis: CIKIS.GIRDI, cozum: "Panelde Ham ayarlar (JSON) kutusundaki 'veriler' listesine etiket ve deger ekle." });
 
-  const yillar = [...new Set(satirlar.flatMap(s => s.seri ? Object.keys(s.seri).map(Number).filter(n => isFinite(n)) : []))].sort((a, b) => a - b);
+  // Karisik satirlar: biri "seri" (yil yil), digeri yalniz "deger" -> seri modunda
+  // deger satirlari sessizce kaybolur. Karisimi reddet.
+  const seriSayisi = satirlar.filter(s => s.seri).length;
+  if (seriSayisi && seriSayisi !== satirlar.length)
+    throw new OrtakHata("konu_gecersiz", "veriler[" + (kart.no || 0) + "].veriler: satırlar karışık — biri 'seri' (yıl yıl), biri yalnız 'deger'.",
+      { cikis: CIKIS.GIRDI, cozum: "Hepsine 'seri' ver ya da hiçbiri 'seri' olmasın." });
+
+  // Yil anahtarlari: "" -> Number("") = 0 olurdu (sahte yil 0 karesi). Anahtar gercek
+  // bir yil olmali: sayiya tam esit olmayan anahtarlar elenir.
+  const yillar = [...new Set(satirlar.flatMap(s => s.seri
+    ? Object.keys(s.seri).map(k => ({ k: String(k).trim(), n: Number(String(k).trim()) }))
+      .filter(x => isFinite(x.n) && x.n > 0 && String(x.n) === x.k).map(x => x.n)
+    : []))].sort((a, b) => a - b);
   const degerler = [];
   if (yillar.length) {
     for (const s of satirlar) if (s.seri) for (const y of yillar) {
@@ -294,43 +306,81 @@ async function uret(is, dizin, secenek) {
 
   const uretilen = [];
   let toplamKare = 0;
+
+  // --- ONCE DOGRULAMA: kartlarin paragraf sahipligi.
+  // Hicbir dosya degistirilmeden once yapilir: cakisma hatasinda diskte yarim is
+  // (arsivlenmis sahne + uretilmis kare) kalmaz, manifest eski haliyle tutarlidir.
+  const sahiplik = new Map();                    // paragraf (0-based) -> kart adi
+  const planlar = [];
+  for (let ci = 0; ci < liste.length; ci++) {
+    const kart = liste[ci] || {};
+    const n = kart.n !== undefined ? KT.adDogrula(kart.n, "veriler[" + ci + "].n") : String(ci + 1);
+    const plan = karePlanlari(Object.assign({}, kart, { no: ci }));
+    const hedefMi = kart.hedef !== undefined;
+    let par = null, klasor = null;
+    if (hedefMi) {
+      klasor = KT.adDogrula(kart.hedef, "veriler[" + ci + "].hedef");
+      const s = mevcut ? mevcut.sahneler.find(x => x.klasor === klasor) : null;
+      if (!s)
+        throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "].hedef (" + klasor + ") manifestteki bir sahnenin klasörü değil.",
+          { cikis: CIKIS.GIRDI, cozum: "Hedefi yazmadan 'paragraflar' ver, ya da önce görsel adımını çalıştır." });
+      par = (s.paragraflar || []).slice();
+    } else {
+      const ar = Array.isArray(kart.paragraflar) ? kart.paragraflar : null;
+      if (!ar || ar.length < 2)
+        throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "]: 'paragraflar' (1-based aralık: [ilk, son]) ya da 'hedef' (sahne klasörü) gerekli.",
+          { cikis: CIKIS.GIRDI, cozum: "Örn: \"paragraflar\": [1, 4] — bu kart 1'den 4. paragrafa kadar anlatılır." });
+      const a = Math.max(1, Math.floor(Number(ar[0]))), b = Math.max(a, Math.floor(Number(ar[ar.length - 1])));
+      if (b > N)
+        throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "].paragraflar sonu (" + b + ") senaryodaki paragraf sayısından (" + N + ") büyük.",
+          { cikis: CIKIS.GIRDI });
+      par = [];
+      for (let i = a - 1; i < b; i++) par.push(i);
+      klasor = sahneKlasorAdi(a, n);
+    }
+    for (const p of par) {
+      if (sahiplik.has(p))
+        throw new OrtakHata("konu_gecersiz",
+          "İki veri kartı aynı paragrafı kapsıyor: paragraf " + (p + 1) + " → " + sahiplik.get(p) + " ve " + n + ".",
+          { cikis: CIKIS.GIRDI, cozum: "Kartların 'paragraflar' aralıkları örtüşmemeli (her paragrafı tek kart anlatmalı)." });
+      sahiplik.set(p, n);
+    }
+    planlar.push({ ci, n, kart, plan, par, klasor, hedefMi });
+  }
+  // Iki kartin ayni sahne klasorunu kullanmasi: "hedef" kartinin sahnesi baska bir
+  // "paragraflar" kartinin karsilik geldigi klasorse arsivleme birbirinin karelerini siler.
+  for (const a of planlar) for (const b of planlar) {
+    if (a === b) continue;
+    if (a.klasor === b.klasor && (a.hedefMi || b.hedefMi))
+      throw new OrtakHata("konu_gecersiz",
+        "İki veri kartı aynı sahne klasörünü kullanıyor: " + a.n + " ve " + b.n + " → " + a.klasor + ".",
+        { cikis: CIKIS.GIRDI, cozum: "Kart adlarını ('n') farklılaştır; her kartın kendi sahnesi olmalı." });
+  }
+
   try {
-    for (let ci = 0; ci < liste.length; ci++) {
-      const kart = liste[ci] || {};
-      const n = kart.n !== undefined ? KT.adDogrula(kart.n, "veriler[" + ci + "].n") : String(ci + 1);
-      const plan = karePlanlari(Object.assign({}, kart, { no: ci }));
+    for (let ci = 0; ci < planlar.length; ci++) {
+      const { n, kart, plan, par, hedefMi } = planlar[ci];
+      const yeniKlasor = planlar[ci].klasor;
 
       // --- hedef sahne: "hedef" (mevcut manifest) ya da "paragraflar" araligi
       let sahne = null;
-      if (kart.hedef !== undefined) {
-        const klasor = KT.adDogrula(kart.hedef, "veriler[" + ci + "].hedef");
-        if (mevcut) sahne = mevcut.sahneler.find(s => s.klasor === klasor) || null;
-        if (!sahne)
-          throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "].hedef (" + klasor + ") manifestteki bir sahnenin klasörü değil.",
-            { cikis: CIKIS.GIRDI, cozum: "Hedefi yazmadan 'paragraflar' ver, ya da önce görsel adımını çalıştır." });
+      if (hedefMi) {
+        sahne = mevcut.sahneler.find(s => s.klasor === yeniKlasor) || null;
       } else {
-        const ar = Array.isArray(kart.paragraflar) ? kart.paragraflar : null;
-        if (!ar || !ar.length)
-          throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "]: 'paragraflar' (1-based aralık) ya da 'hedef' (sahne klasörü) gerekli.",
-            { cikis: CIKIS.GIRDI, cozum: "Örn: \"paragraflar\": [1, 4] — bu kart 1'den 4. paragrafa kadar anlatılır." });
-        const a = Math.max(1, Math.floor(Number(ar[0]))), b = Math.max(a, Math.floor(Number(ar[ar.length - 1])));
-        if (b > N)
-          throw new OrtakHata("konu_gecersiz", "veriler[" + ci + "].paragraflar sonu (" + b + ") senaryodaki paragraf sayısından (" + N + ") büyük.",
-            { cikis: CIKIS.GIRDI });
-        const par = [];
-        for (let i = a - 1; i < b; i++) par.push(i);
-        const yeniKlasor = sahneKlasorAdi(a, n);
         // Onceki sahnelerle cakisma: ayni klasor = bu kartin kendi eski sahnesi (yerinde guncellenir),
         // farkli klasor = stok sahne (arsive tasinir). KARSILASTIRMA KARE ÜRETIMINDEN ONCE yapilir:
         // aksi halde yeni uretilen kareler arsive tasinir.
+        let eskiSahne = null;
         if (mevcut) {
           const kalan = [];
           for (const s of mevcut.sahneler) {
             const cak = (s.paragraflar || []).some(p => par.includes(p));
             if (!cak) { kalan.push(s); continue; }
             if (s.klasor === yeniKlasor) {
-              s.no = a; s.paragraflar = par.slice();
+              s.no = par[0] + 1; s.paragraflar = par.slice();
+              // Eski kart kareleri dusurulur; STOK gorseller KALIR ("mod": "once" bunlari kullanir).
               s.gorseller = (s.gorseller || []).filter(g => !/90-veri-/.test(String(g.dosya || "")));
+              eskiSahne = s;
               kalan.push(s);
               continue;
             }
@@ -339,7 +389,8 @@ async function uret(is, dizin, secenek) {
           }
           mevcut.sahneler = kalan;
         }
-        sahne = { no: a, klasor: yeniKlasor, paragraflar: par, gorseller: [] };
+        // Mevcut sahne NESNESI kullanilir: yeni nesne kurulursa stok gorseller kaybolur.
+        sahne = eskiSahne || { no: par[0] + 1, klasor: yeniKlasor, paragraflar: par, gorseller: [] };
       }
 
       const klasor = sahne.klasor;
@@ -387,18 +438,7 @@ async function uret(is, dizin, secenek) {
     KT.geciciTemizle(gecici);
   }
 
-  // --- iki kart ayni paragrafi kaplamaz (ust uste binerse zaman cizelgesi bozulur)
-  const sahiplik = new Map();
-  for (const u of uretilen) {
-    if (u.hedefMi) continue;
-    for (const p of u.paragraflar) {
-      if (sahiplik.has(p))
-        throw new OrtakHata("konu_gecersiz",
-          "İki veri kartı aynı paragrafı kapsıyor: paragraf " + (p + 1) + " → " + sahiplik.get(p) + " ve " + u.kart + ".",
-          { cikis: CIKIS.GIRDI, cozum: "Kartların 'paragraflar' aralıkları örtüşmemeli." });
-      sahiplik.set(p, u.kart);
-    }
-  }
+  // Kartlarin paragraf sahipligi ONCE DOGRULAMA'da denetlendi (dosya degismeden once).
 
   // --- manifest yaz (yoksa paragraflardan kur)
   const ozet = ortak.paragrafOzeti(paragraflar);
@@ -408,6 +448,10 @@ async function uret(is, dizin, secenek) {
   };
   // Senaryo ozeti her zaman esit olsun: gorsel-bul.js kapsama tutmuyorsa TUM Visuals/ klasorunu
   // arsivleyip (kartlari silip) bastan baslar. Esitse dokunmaz.
+  const eskiOzet = mevcut && mevcut.kaynakSenaryoSha1;
+  if (eskiOzet && eskiOzet !== ozet)
+    ortak.uyari("Senaryo değişmiş (özet farklı): eski sahnelerin paragraf eşlemesi bayat olabilir. " +
+      "Etkilenen sahneleri yenilemek için: node gorsel-bul.js " + is + " --sahne <no>.");
   m.kaynakSenaryoSha1 = ozet;
   if (!Array.isArray(m.sahneler)) m.sahneler = [];
 
@@ -443,7 +487,8 @@ async function uret(is, dizin, secenek) {
   m.sahneler.sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
 
   if (cift.length)
-    ortak.uyari("Paragraf " + cift.map(p => p + 1).join(", ") + " birden fazla sahnede var; render kapsamayı düzeltemez. Kartların 'paragraflar' aralıklarını gözden geçir.");
+    ortak.uyari("Paragraf " + cift.map(p => p + 1).join(", ") + " birden fazla sahnede var; render kapsamayı düzeltemez ve bu manifesti reddedebilir. " +
+      "Kartların 'paragraflar' aralıklarını ve hedef sahneleri gözden geçir.");
   if (eksik.length)
     ortak.uyari(eksik.length + " paragraf veri kartıyla kapsanmadı (paragraf " + eksik.map(p => p + 1).join(", ") +
       "): yer tutucu sahne yazıldı. Doldurmak için: node gorsel-bul.js <is> --sahne " + (eksik[0] + 1) +
