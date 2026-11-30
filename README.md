@@ -194,7 +194,7 @@ node yayin-paketi.js   <is-adi>      # açıklama, bölümler, atıflar (video-y
 | `seslendir.js` | seslendirme + kelime zamanları (`zamanlama.json`); `--test` ile 5 sn örnek |
 | `video-seslendir.js` | **kendi/izinli** bir videoya anlatım + altyazı bindirir |
 | `video-yap.js` | kurgu ve render; `.part` + imzalı önbellek |
-| `kapak-yap.js`, `yayin-paketi.js` | kapak resmi, açıklama/bölümler/atıflar/uyum notu |
+| `kapak-yap.js`, `yayin-paketi.js` | kapak resmi, açıklama/bölümler/atıflar/uyum notu. Veri videosunda `konu.json > "kapak"` verilirse küçük resim başlık yerine iki değerli duzen olur (sol ↔ sağ değer + bant); başlık küçük resme yazılmaz |
 | `baslik-analiz.js` | başlık puanı + alternatifler + etiketler (`--on`: senaryodan önce; `--yeniden`) |
 | `altyazi-cevir.js` | altyazı dili farklıysa paragraf paragraf çeviri (`--yeniden`) |
 | `trend-ara.js`, `viral-analiz.js` | YouTube/Instagram/TikTok trend ve viral raporları (`trend/`, `viral-analiz/`). `--platform yt\|ig\|tt`, `--siki` |

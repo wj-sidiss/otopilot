@@ -158,6 +158,22 @@ node gorsel-bul.js <is> --sahne 3 --ara "far side of the moon"
 - İki kartın `paragraflar` aralıkları örtüşürse `veri-kart.js` hata verir (çıkış 2) — örtüşme zaman çizelgesini bozar.
 - Yer tutucu sahneleri doldurmak için: `node gorsel-bul.js <is> --sahne <no>` (kart klasörü korunur, stok görsel oraya yazılır).
 
+**VERİ KAPAK (küçük resim) — karşılaştırma/veri videoları için:** Veri videosunda başlık küçük resimde
+grafiği kapatır (3 satır Impact + grafik çerçevesi). Bunun yerine `konu.json > "kapak"` ile iki değerli
+duzen çizilir — başlık **yazılmaz** (küçük resim başlığı tekrar etmemeli):
+
+```json
+"kapak": { "ust": "200 ECONOMIES RANKED",
+  "sol": { "etiket": "Monaco", "deger": 288001.57 },
+  "sag": { "etiket": "Burundi", "deger": 216.23 },
+  "bant": "1,332× GAP", "alt": "WORLD BANK DATA · NOMINAL US$" }
+```
+
+- `node kapak-yap.js <is>` (ya da `video-yap.js` render sonunda) bu duzeni kullanır: solda değer vurgu
+  renginde, sağda beyaz, altta bant kutusu. Ölçü: 1280×720, <2 MB.
+- Sayılar küçük resimde **tam dolar** (binlik ayraçlı) görünür; kuruşlar senaryo ve açıklamada durur.
+- Yalnız yatay (16:9) formatta çalışır; dikeyde başlık küçük resmi devrede.
+
 **Hata olursa** (mesaj Türkçe ve çözümü söyler): çıkış `3` (ağ/servis) → 30 sn bekleyip aynı komutu en çok 2 kez yeniden çalış, ilerleme korunur;
 `4` (yetersiz sonuç) → mesajdaki çözümü uygula (görsel azsa `--sahne N --ara`; paragraf düştüyse `seslendir.js`'i yeniden çalıştır);
 `2` (girdi/ayar) → dosyayı düzelt; `5` disk ya da bellek; `6` aynı iş zaten çalışıyor; `7` maliyet sınırı. Tam liste: `README.md` "Panelsiz kullanım".
