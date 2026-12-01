@@ -201,11 +201,19 @@ async function durumSor(kimlik, b) {
 }
 
 // Bitene (completed/failed) ya da sure dolana kadar sor. kabulEdildi: sunucu istegi aldigini soyledi mi (yoksa "yok" bilinmiyor demek).
+// Once request_id; o "yok" derse ve tarihsiz yukleme bir job_id dondurduyse onunla da sor (bilinmiyor demeden once).
+async function durumSorYedekli(kimlik, b) {
+  const d = await durumSor({ request_id: kimlik.request_id }, b);
+  if (d.durum !== "yok" || !kimlik.yedekJobId) return d;
+  const d2 = await durumSor({ job_id: kimlik.yedekJobId }, b);
+  return d2.durum === "yok" || d2.durum === "okunamadi" ? d : d2;
+}
+
 async function durumBekle(kimlik, b, kabulEdildi) {
   const basla = b.simdi();
   let yokSayisi = 0;
   for (;;) {
-    const d = await durumSor(kimlik, b);
+    const d = await durumSorYedekli(kimlik, b);
     if (d.durum === "completed" || d.durum === "failed") return d;
     if (d.durum === "yok" && !kabulEdildi && ++yokSayisi >= 3) return { durum: "bilinmiyor" };
     if (d.durum === "okunamadi" && !kabulEdildi && ++yokSayisi >= 3) return { durum: "bilinmiyor" };
@@ -234,7 +242,7 @@ async function yayinla(paket, s, bag) {
   govde.append("video", await fs.openAsBlob(paket.video, { type: "video/mp4" }), path.basename(paket.video));
   if (istek.kapak) govde.append("thumbnail", await fs.openAsBlob(istek.kapak, { type: "image/jpeg" }), path.basename(istek.kapak));
 
-  const kayit = { surum: 1, tarih: new Date(b.simdi()).toISOString(), request_id, job_id: null, platformlar: s.platformlar,
+  const kayit = { surum: 1, tarih: new Date(b.simdi()).toISOString(), request_id, job_id: null, yukleme_job_id: null, platformlar: s.platformlar,
     planlananTarih: istek.tarih ? istek.tarih.deger : null, durum: "gonderiliyor", sonuclar: {} };
   let r = null, j = null;
   try {
@@ -258,7 +266,10 @@ async function yayinla(paket, s, bag) {
     return { kayit, istek };
   }
   if (r && r.ok && j && j.results && typeof j.results === "object") d = { durum: "completed", j };   // kisa video: esli yanit
-  else d = await durumBekle({ request_id }, b, !!(r && r.ok && j));        // 5xx / ag / okunamayan yanit: ayni kimlikle sor
+  else {                                                                     // 5xx / ag / okunamayan yanit: ayni kimlikle sor
+    if (j && j.job_id) kayit.yukleme_job_id = String(j.job_id);
+    d = await durumBekle({ request_id, yedekJobId: kayit.yukleme_job_id }, b, !!(r && r.ok && j));
+  }
   if (d.durum === "completed" || d.durum === "failed") Object.assign(kayit, sonucDurumu(d, s.platformlar));
   else kayit.durum = d.durum;                                                // suruyor | bilinmiyor
   return { kayit, istek };
@@ -321,7 +332,8 @@ async function main() {
     const kayit = ortak.jsonOku(sonucYolu, null);
     if (!kayit || !kayit.request_id) throw hata("girdi", "Bu iş için daha önce gönderim yapılmamış.", GIRDI);
     if (!bag.anahtar) throw hata("anahtar_yok", "UPLOAD_POST_KEY tanımlı değil.", GIRDI);
-    const d = await durumSor(kayit.job_id ? { job_id: kayit.job_id } : { request_id: kayit.request_id }, Object.assign({ fetch }, bag));
+    const b = Object.assign({ fetch }, bag);
+    const d = kayit.job_id ? await durumSor({ job_id: kayit.job_id }, b) : await durumSorYedekli({ request_id: kayit.request_id, yedekJobId: kayit.yukleme_job_id }, b);
     if (d.durum === "completed" || d.durum === "failed") Object.assign(kayit, sonucDurumu(d, kayit.platformlar));
     else if (kayit.durum !== "planli") kayit.durum = d.durum === "yok" || d.durum === "okunamadi" ? "bilinmiyor" : "suruyor";
     ortak.atomikJsonYaz(sonucYolu, kayit);

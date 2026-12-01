@@ -156,6 +156,21 @@ test("tarihsiz yuklemede gelen job_id 'planli' sayilmaz: request_id ile durum be
   assert.ok(f.durumlar().every(c => /request_id=otopilot-/.test(c.url) && !/job_id=/.test(c.url)));
 });
 
+test("tarihsiz yukleme: request_id 'not_found' derse job_id ile sorulur; job_id yoksa 'bilinmiyor' (tek POST)", async () => {
+  const p = isKur("a11");
+  const tamam = yanit({ status: "completed", results: [{ platform: "youtube", success: true, post_url: "https://youtu.be/abcdefghijk" }] });
+  const f = sahte({ post: yanit({ success: true, request_id: "x", job_id: "job_async_2" }) });
+  const asil = f;
+  const g = async (url, o = {}) => (/job_id=job_async_2$/.test(url) ? (asil.cagri.push({ url, o }), tamam) : /request_id=/.test(url) ? (asil.cagri.push({ url, o }), yanit({ status: "not_found" }, 404)) : asil(url, o));
+  const { kayit } = await Y.yayinla(p, { platformlar: ["youtube"] }, bag(g));
+  assert.equal(kayit.durum, "yuklendi"); assert.equal(kayit.job_id, null); assert.equal(kayit.yukleme_job_id, "job_async_2");
+  assert.deepEqual(f.durumlar().map(c => c.url.split("?")[1]), ["request_id=" + f.postlar()[0].o.headers["Idempotency-Key"], "job_id=job_async_2"]);
+  // POST okunamadi + iki sorgu da yok -> bilinmiyor, yeniden gonderilmez
+  const f2 = sahte({ post: yanit("<html>502</html>", 502), durum: [yanit({ status: "not_found" }, 404)] });
+  assert.equal((await Y.yayinla(p, { platformlar: ["youtube"] }, bag(f2))).kayit.durum, "bilinmiyor");
+  assert.equal(f2.postlar().length, 1);
+});
+
 test("kismen basari ve bagli olmayan hesap (skipped) platform bazinda raporlanir", async () => {
   const p = isKur("a6");
   const f = sahte({ durum: [yanit({ status: "completed", results: [
