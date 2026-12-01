@@ -190,10 +190,11 @@ node yayin-paketi.js   <is-adi>      # açıklama, bölümler, atıflar (video-y
 | `gorsel-cek.js`, `portre-cek.js` | NASA görselleri, kişi portreleri (kamu malı/CC kaynaklar) |
 | `gorsel-uret.js` | AI görsel üretimi (soyut sahneler için) |
 | `formul-kart.js`, `prompt-kart.js` | `konu.json`'da elle tanımlanan formül/prompt kartları (`hedef` = sahne klasörü; verilmezse en yakın sahneye eklenir) |
+| `veri-kart.js` | **veri grafiği kartları (bar chart)** — `konu.json > "veriler"` listesinden kodla çizer (ffmpeg, tamamen yerel ve bedava; stok görsel indirmez, atıf yok). Sıralı açılış + yıl yıl kare (`seri`), yıl rozeti, birim/ondalık, kaynak satırı. `paragraflar` (1-based) ile anlatıma bağlanır → kareler anlatımın gerçek zamanına eşit bölünür (bar chart race). Veri kartlı videoda `efekt: "yavas"` yazın |
 | `seslendir.js` | seslendirme + kelime zamanları (`zamanlama.json`); `--test` ile 5 sn örnek |
 | `video-seslendir.js` | **kendi/izinli** bir videoya anlatım + altyazı bindirir |
 | `video-yap.js` | kurgu ve render; `.part` + imzalı önbellek |
-| `kapak-yap.js`, `yayin-paketi.js` | kapak resmi, açıklama/bölümler/atıflar/uyum notu |
+| `kapak-yap.js`, `yayin-paketi.js` | kapak resmi, açıklama/bölümler/atıflar/uyum notu. Veri videosunda `konu.json > "kapak"` verilirse küçük resim başlık yerine iki değerli duzen olur (sol ↔ sağ değer + bant); başlık küçük resme yazılmaz |
 | `baslik-analiz.js` | başlık puanı + alternatifler + etiketler (`--on`: senaryodan önce; `--yeniden`) |
 | `altyazi-cevir.js` | altyazı dili farklıysa paragraf paragraf çeviri (`--yeniden`) |
 | `trend-ara.js`, `viral-analiz.js` | YouTube/Instagram/TikTok trend ve viral raporları (`trend/`, `viral-analiz/`). `--platform yt\|ig\|tt`, `--siki` |
