@@ -357,7 +357,7 @@ test("kok betikler ice alinabilir: require() ne cikis yapar, ne yazdirir, ne is 
 
 // ---------------------------------------------------------------- 6) komut satiri uyumu ve hata davranisi
 const IS_ALAN = ["senaryo-claude.js", "senaryo-yaz.js", "gorsel-bul.js", "gorsel-cek.js", "portre-cek.js", "gorsel-uret.js", "formul-kart.js", "prompt-kart.js",
-  "seslendir.js", "video-yap.js", "kapak-yap.js", "yayin-paketi.js", "baslik-analiz.js", "altyazi-cevir.js", "vs-yap.js", "vs-gorsel-duzelt.js", "vs-kur.js"];
+  "seslendir.js", "video-yap.js", "kapak-yap.js", "yayin-paketi.js", "yayinla.js", "baslik-analiz.js", "altyazi-cevir.js", "vs-yap.js", "vs-gorsel-duzelt.js", "vs-kur.js"];
 const ARGUMANSIZ_HATA = IS_ALAN.filter(s => s !== "vs-kur.js").concat(["performans.js", "yeni-is.js", "video-seslendir.js", "shorts-kes.cjs", "kesit-bul.cjs", "toplu-uret.cjs", "toplu-uret-uzun.cjs"]);
 const yigin = /\n\s+at\s+\S+.*\(.*:\d+:\d+\)|\n\s+at\s+.*\.js:\d+:\d+/;
 

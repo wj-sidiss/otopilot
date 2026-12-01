@@ -155,6 +155,9 @@ Edge `Unexpected server response: 200` ile düşerse bu paket güncellemesiyle d
 - `uretim/<is>/Videos/<is>.mp4`, `<is>.srt`, `<is>-kapak.jpg`
 - `uretim/<is>/YAYIN-PAKETI.md` (başlık, açıklama, bölümler, etiketler, görsel atıfları). Açıklamaya atıflar yapıştırılmalı.
 - Uyarılar: YouTube'a yükleme otomatik değildir, kullanıcı yükler ve "değiştirilmiş/sentetik içerik" kutusunu işaretler.
+  İsteğe bağlı `node yayinla.js <is> --platform ...` (Upload-Post, `UPLOAD_POST_KEY`) paketi gönderebilir: **yalnız kullanıcı açıkça
+  "yayınla/yükle" derse** çalıştır. Önce `--dry-run` çıktısını (platformlar, başlık, tarih, gizlilik) göster ve onay al; kendi kararınla,
+  zincirin sonunda ya da toplu işte asla çalıştırma. Sonuç "bilinmiyor" çıkarsa yeniden gönderme, `--durum` ile bak.
   Ücretsiz Edge sesi resmî bir API değildir, ticari kullanım hakkı belirsizdir; gelir getiren kanal için `seslendir.js --motor azure` (kendi Azure anahtarıyla) önerilir.
 
 Süre: 40 sn'lik kısa videoda toplam birkaç dakika (görsel ~1-2 dk, ses ~1 dk, kurgu ~30 sn).

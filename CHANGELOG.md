@@ -2,6 +2,14 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [SemVer](https://semver.org/lang/tr/).
 
+## [Yayınlanmamış]
+
+### Eklenenler
+- **İsteğe bağlı yayınlama: `node yayinla.js <iş> --platform youtube,tiktok,instagram`.** Yayın paketini (`yayin.json`, bitmiş MP4, kapak) Upload-Post ile gönderir; Google OAuth kimliği gerekmez, kullanıcı hesaplarını upload-post.com'da bir kez bağlar (`UPLOAD_POST_KEY` + `UPLOAD_POST_USER`, Kaynaklar sekmesi ya da `.env`). Anahtar yoksa hiçbir şey değişmez. **Kendiliğinden asla çalışmaz:** `video-yap.js`, kuyruk ve `toplu-uret*` onu çağırmaz; `AGENTS.md` ajana yalnız kullanıcı açıkça isteyince ve `--dry-run` onayından sonra çalıştırmasını söyler.
+- Başlık, açıklama (bölümler + atıflar), etiketler ve kapak YouTube'a; başlık + atıflar + hashtag'ler TikTok/Instagram metnine gider (atıflar sığmazsa gönderim durur, kesilmez). `--tarih` programlar (saat dilimi bilgisayarınki ya da `--saat-dilimi`), `--gizlilik private|unlisted`, yapay zekâ etiketi varsayılan açık (`--yz-etiketi hayir`). Sonuç `yayinla-sonuc.json`'a; başarılı platformlar panelde "yüklendi" (adresiyle), programlananlar "planlı".
+- Çift paylaşıma karşı: aynı video + metin + platform + tarih aynı istek kimliğini (`Idempotency-Key`) kullanır. Yalnız 400/401/403/422 kesin red sayılır; 5xx, bağlantı kopması ya da okunamayan yanıtta yeniden gönderilmez, aynı kimlikle durum sorulur; yine bilinmiyorsa "yeniden gönderme, `--durum` ile bak" denir. 429 (plan sınırı) mesajı aynen gösterilir.
+- Testler: `test/yayinla.test.js` (sahte fetch, ağa dokunmaz); `duman.test.js` kullanım/geçersiz iş denetimlerine `yayinla.js` eklendi.
+
 ## [1.27.2] — 2026-11-23 — Vesikalık sağ-sol açıları ve alttan-üstten çekim
 
 ### Düzeltmeler

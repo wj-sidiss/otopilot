@@ -1,4 +1,10 @@
 {
+ "app.upload-post.com · ücretsiz kademesi var. YouTube, TikTok ve Instagram hesaplarını orada bir kez bağlarsın; Google OAuth kimliği gerekmez.": "app.upload-post.com · تتوفر خطة مجانية. تربط حسابات YouTube وTikTok وInstagram هناك مرة واحدة؛ لا حاجة إلى عميل Google OAuth.",
+ "Hesapları bağladığın profilin adı.": "اسم الملف الشخصي الذي ربطت فيه حساباتك.",
+ "İsteğe bağlı. Boşsa yayın paketini elle yüklersin. Doluysa yayinla.js komutu paketi Upload-Post ile gönderir; yalnız sen çalıştırınca, kendiliğinden asla.": "اختياري. إذا كان فارغًا ترفع حزمة النشر بنفسك. إذا كان معبأً يرسل الأمر yayinla.js الحزمة عبر Upload-Post؛ فقط عندما تشغّله، ولا يعمل من تلقاء نفسه أبدًا.",
+ "Upload-Post API anahtarı": "مفتاح API لـ Upload-Post",
+ "Upload-Post profil adı": "اسم الملف الشخصي في Upload-Post",
+ "Yayınlama": "النشر",
  "— ayarlanmadi": "— غير مضبوط",
  "— ayrıntı:": "— التفاصيل:",
  "— büyüt (": "— تكبير (",

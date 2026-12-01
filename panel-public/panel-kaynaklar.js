@@ -26,7 +26,10 @@
       { ad: "AZURE_SPEECH_KEY", etiket: "Azure Speech anahtarı", not: "Azure portalında bir Speech kaynağı oluştur." },
       { ad: "AZURE_SPEECH_REGION", etiket: "Azure bölgesi", acik: true, not: "örn. westeurope" },
       { ad: "PIPER_YOL", etiket: "Piper program yolu", acik: true, not: "piper.exe'nin tam yolu." },
-      { ad: "PIPER_MODEL", etiket: "Piper ses modeli", acik: true, not: ".onnx dosyasının tam yolu." }] }
+      { ad: "PIPER_MODEL", etiket: "Piper ses modeli", acik: true, not: ".onnx dosyasının tam yolu." }] },
+    { baslik: "Yayınlama", aciklama: "İsteğe bağlı. Boşsa yayın paketini elle yüklersin. Doluysa yayinla.js komutu paketi Upload-Post ile gönderir; yalnız sen çalıştırınca, kendiliğinden asla.", anahtarlar: [
+      { ad: "UPLOAD_POST_KEY", etiket: "Upload-Post API anahtarı", ucretli: true, not: "app.upload-post.com · ücretsiz kademesi var. YouTube, TikTok ve Instagram hesaplarını orada bir kez bağlarsın; Google OAuth kimliği gerekmez." },
+      { ad: "UPLOAD_POST_USER", etiket: "Upload-Post profil adı", acik: true, not: "Hesapları bağladığın profilin adı." }] }
   ];
   var TEST_ESLEME = { ANTHROPIC_API_KEY: "claude", ANTHROPIC_MODEL: "claude", VIDIQ_KEY: "vidiq", PEXELS_KEY: "pexels", PIXABAY_KEY: "pixabay" };
   var TEST_ADI = { claude: "Claude", vidiq: "vidIQ", pexels: "Pexels", pixabay: "Pixabay" };
