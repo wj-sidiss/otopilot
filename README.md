@@ -60,7 +60,7 @@ bitmiş MP4 + SRT + kapak (JPG) + YAYIN-PAKETI.md (başlık, açıklama, bölüm
 - **Gömülü altyazı** (cümle ya da kelime kelime) + ayrı SRT. Kapatılabilir.
 - **29 geçiş tipi, 5 hareket efekti, 6 renk tonu**, müzik ruh hali/kendi müzik dosyan/konuşmada kısma (ducking). Hiçbir şey belirtmezsen geçiş/efekt/renk iş adından türetilen bir rotasyonla çeşitlenir (hepsi aynı görünen videolar YouTube'un "tekrarlayan içerik" riskini artırır).
 - **Görsel lisans süzgeci.** NC/ND lisanslı görseller elenir; CC BY / CC BY-SA / Pexels için atıf `ATIF.txt` ve yayın paketine otomatik girer.
-- **Yayın paketi.** Başlık, açıklama, bölümler (00:00'dan), etiketler/hashtag'ler, atıflar, kapak ve "YouTube Studio'da değiştirilmiş/sentetik içerik kutusunu işaretle" hatırlatması. **Otomatik YouTube yükleme yoktur** (bilerek: Google OAuth kimliği ve API denetimi gerektirir; yayına almak senin kararındır). Yüklediğini panelde "yüklendi" diye işaretlersin; performans verisi vidIQ'dan çekilir.
+- **Yayın paketi.** Başlık, açıklama, bölümler (00:00'dan), etiketler/hashtag'ler, atıflar, kapak ve "YouTube Studio'da değiştirilmiş/sentetik içerik kutusunu işaretle" hatırlatması. **Otomatik YouTube yükleme yoktur** (bilerek: Google OAuth kimliği ve API denetimi gerektirir; yayına almak senin kararındır). Yüklediğini panelde "yüklendi" diye işaretlersin; performans verisi vidIQ'dan çekilir. İstersen tek komutla da gönderebilirsin: `node yayinla.js <iş> --platform youtube,tiktok,instagram` (isteğe bağlı, `UPLOAD_POST_KEY` ister, yalnız sen çalıştırınca; aşağıda "Yayınlama").
 - **Maliyet görünürlüğü.** Başlamadan önce tahmini maliyet, harcama günlüğü (`uretim/<is>/kullanim.json`), günlük/aylık/iş başına sınırlar.
 - **Dayanıklı.** Her çıktı `.part` dosyasına yazılıp bitince yeniden adlandırılır; Durdur/çökme/elektrik kesintisi yarım dosya bırakıp sonraki denemeyi bozmaz. İşler kaldığı yerden devam eder. Başlamadan önce boş disk kontrolü yapılır.
 - **GPU hızlandırma.** NVIDIA/AMD kodlayıcı varsa kullanılır; hata verirse CPU'ya otomatik geçilir (`VIDEO_KODEK=cpu` ile GPU hiç denenmez).
@@ -109,6 +109,7 @@ Panelin **Kaynaklar** sekmesinden girilir (kaydedince otomatik test edilir, sili
 | `CF_ACCOUNT_ID`+`CF_API_TOKEN`, `TOGETHER_KEY`, `HF_TOKEN` | AI görsel üretimi (hiçbiri yoksa Pollinations) | hayır |
 | `AZURE_SPEECH_KEY`+`AZURE_SPEECH_REGION` | resmî Azure Speech sesi (Edge sesi başarısız olursa yedek) | hayır |
 | `PIPER_YOL`+`PIPER_MODEL` | yerel, internetsiz ses (Piper) | hayır |
+| `UPLOAD_POST_KEY`+`UPLOAD_POST_USER` | `yayinla.js`: yayın paketini YouTube / TikTok / Instagram'a gönderir (Upload-Post, **ücretli**, ücretsiz kademesi var) | hayır |
 | `VOXCPM_KOK` (isteğe bağlı `VOXCPM_PYTHON`) | yerel VoxCPM2 sesi: `sesler/voxcpm2/` içindeki 14 hazır yapay ses (7 Türkçe + İngilizce, Almanca, İspanyolca, Fransızca, Japonca, Rusça, Çince anlatıcı). NVIDIA ekran kartı (≥4 GB) ister; kurulum ve lisans: [`sesler/voxcpm2/README.md`](sesler/voxcpm2/README.md) | hayır |
 
 **Edge sesi kapanırsa (Ekim 2026'da bir kez oldu):** `otomatik` motor sırası edge → azure → piper → **sistem** (işletim sisteminin sesi: Windows'ta Türkçe için "Microsoft Tolga" gibi kurulu sesler kullanılır; dile uygun ses yoksa yanlış dille OKUNMAZ, açık hata verir; Linux'ta `espeak-ng` gerekir). Daha iyi yerel ses için VoxCPM2.
@@ -171,6 +172,7 @@ node seslendir.js      <is-adi>      # (+ --yeniden | --motor azure | --test orn
 node video-yap.js      <is-adi>      # (+ --yeniden --temiz --tut --onizleme=25)
 node kapak-yap.js      <is-adi>      # kapak resmi (video-yap sonunda kendisi de dener)
 node yayin-paketi.js   <is-adi>      # açıklama, bölümler, atıflar (video-yap sonunda kendisi de dener)
+node yayinla.js        <is-adi> --platform youtube --dry-run   # isteğe bağlı: neyin gönderileceğini göster (aşağıda "Yayınlama")
 ```
 
 `video-yap.js` iş adı **zorunludur** (eski sürümlerdeki varsayılan iş adı kalktı). Hedef süreye ulaşamayan bir senaryo `Voice/SESLENDIRME-TAM-METIN-yarim.txt` olarak saklanır ve çıkış kodu 4 verilir; panelde Senaryo sekmesinden editöre alınıp düzenlenebilir.
@@ -194,6 +196,7 @@ node yayin-paketi.js   <is-adi>      # açıklama, bölümler, atıflar (video-y
 | `video-seslendir.js` | **kendi/izinli** bir videoya anlatım + altyazı bindirir |
 | `video-yap.js` | kurgu ve render; `.part` + imzalı önbellek |
 | `kapak-yap.js`, `yayin-paketi.js` | kapak resmi, açıklama/bölümler/atıflar/uyum notu |
+| `yayinla.js` | **isteğe bağlı:** yayın paketini Upload-Post ile YouTube / TikTok / Instagram'a gönderir (`--platform`, `--tarih`, `--gizlilik`, `--dry-run`, `--durum`); yalnız elle çalışır |
 | `baslik-analiz.js` | başlık puanı + alternatifler + etiketler (`--on`: senaryodan önce; `--yeniden`) |
 | `altyazi-cevir.js` | altyazı dili farklıysa paragraf paragraf çeviri (`--yeniden`) |
 | `trend-ara.js`, `viral-analiz.js` | YouTube/Instagram/TikTok trend ve viral raporları (`trend/`, `viral-analiz/`). `--platform yt\|ig\|tt`, `--siki` |
@@ -291,6 +294,27 @@ Ayrı bir yerel web paneli (`ai-infapp/`, `http://localhost:4200`): sıfırdan *
 - **Sorumluluk.** Sihirbaz 18 yaşından küçük karakter kabul etmez; gerçek kişi taklidi yok. Platformların yapay zekâ etiketi kurallarını yayın öncesi kendin doğrula.
 
 Ayrıntı: [ai-infapp/README.md](ai-infapp/README.md). Hazır sahne kayıtları MIT lisanslı bir kütüphaneden türetilmiştir; atıf ve lisans metni [ai-infapp/THIRD_PARTY_LICENSES.md](ai-infapp/THIRD_PARTY_LICENSES.md) içindedir.
+
+## Yayınlama (isteğe bağlı)
+
+Varsayılan yol değişmedi: yayın paketini kendin yüklersin. Google OAuth kimliği kurmadan tek komutla göndermek istersen
+[Upload-Post](https://www.upload-post.com) anahtarı kullanılabilir (ücretli servis, ücretsiz kademesi var): hesaplarını orada bir kez
+bağla, `UPLOAD_POST_KEY` ve `UPLOAD_POST_USER`'ı Kaynaklar sekmesine ya da `.env`'e yaz.
+
+```bash
+node yayinla.js <is-adi> --platform youtube,tiktok,instagram --dry-run      # neyin gideceğini gösterir, hiçbir şey göndermez
+node yayinla.js <is-adi> --platform youtube --gizlilik private             # hemen (YouTube'da gizli)
+node yayinla.js <is-adi> --platform youtube,tiktok --tarih 2026-12-24T18:00  # programla (bilgisayarın saat dilimi; --saat-dilimi ile değişir)
+node yayinla.js <is-adi> --durum                                            # son gönderimin durumu (yeniden göndermez)
+```
+
+- **Kendiliğinden asla çalışmaz:** `video-yap.js`, panel kuyruğu ve `toplu-uret*` onu çağırmaz.
+- `yayin.json`'daki başlık, açıklama (bölümler + atıflar), etiketler ve kapak kullanılır. TikTok/Instagram metnine başlık, **atıflar** ve
+  hashtag'ler girer; atıflar sığmazsa gönderim durur (lisans gereği kesilmez).
+- Yapay zekâ etiketi varsayılan açıktır (YouTube "değiştirilmiş/sentetik içerik", TikTok ve Instagram AI etiketi); `--yz-etiketi hayir` kapatır.
+- Başarılı platformlar panelde "yüklendi" (adresiyle), programlananlar "planlı" olarak işaretlenir. Sonuç: `uretim/<is>/yayinla-sonuc.json`.
+- Aynı video ve metin iki kez gönderilirse aynı istek kimliği kullanılır, çift paylaşım olmaz. Bağlantı koparsa ya da sunucu yanıtı
+  okunamazsa betik yeniden göndermez, durumu sorar; sonuç yine bilinmiyorsa `--durum` ile bakmanı söyler. Bilerek yeniden göndermek: `--yeniden`.
 
 ## Yayın öncesi uyum notları
 
