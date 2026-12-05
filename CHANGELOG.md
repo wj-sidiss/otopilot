@@ -2,6 +2,15 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [SemVer](https://semver.org/lang/tr/).
 
+## [1.28.0] — 2026-12-05 — Hook kütüphanesi
+
+### Eklenenler
+- **Hook kütüphanesi: TikTok, Instagram Reels, YouTube Shorts, YouTube ve X için ilk cümle / başlık / post denetimi.** Veri [hook-kutuphanesi](https://github.com/avenoxai/hook-kutuphanesi) (avenoxai, CC BY 4.0) derlemesinden `data/hooklar.json`'a çevrildi: 10 mekanizma, 12 kısa video kalıbı, 24 X kalıbı + 6 etiket, 7 aile ve 40 YouTube başlık kalıbı, 5 başlık hatası, kontrol listesi. Türkçe metin değiştirilmedi. Atıf: `docs/ATIF-hook-kutuphanesi.md`.
+- `node hook.js <is>`: işin açılış paragrafını ve YouTube başlığını puanlar (ücretsiz, yerel, ağ yok). Uyarılar: selamla açılış, kısa videoda 10 kelimeyi aşan ilk cümle, 55 karakteri aşan başlık, "her şeyi değiştirdi", "birkaç dakika", "Ne düşünüyorsunuz?" ile biten post, uzun tire, kesin sayının yokluğu, yapay zekâ kalıbı. `node hook.js kaliplar tiktok|reels|short|long|x` örnekli kalıpları, `kurallar` platform kurallarını, `denetle <platform> "metin"` tek bir cümleyi gösterir. Çıkış: 0 temiz, 1 uyarı, 2 girdi.
+- Senaryo istemi (Claude ve vidIQ brief) mekanizmaları ve "kanıt → vaat → plan" sırasını alır; kısa videoda "ilk kelime konunun kendisi, yarım saniye", uzunda "ilk 5 saniyede vaat" kuralı. Kanıtı uydurmama kuralı istemde açık.
+- `YAYIN-PAKETI.md` "Hook denetimi" bölümü ve `yayin.json` → `hook` alanı (açılış ve başlık puanı, uyarı kodları).
+- Testler: `test/hook.test.js` (veri sayıları, takma adlar, denetim, istem, yayın paketi, CLI çıkış kodları).
+
 ## [1.27.2] — 2026-11-23 — Vesikalık sağ-sol açıları ve alttan-üstten çekim
 
 ### Düzeltmeler
