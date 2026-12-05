@@ -83,6 +83,7 @@ node yeni-is.js <is> --baslik "Başlık" --dil en --format short
   yap (aksi hâlde videoya "KANALIM" yazısı basılır).
 - `yeni-is.js` çıktısı "sıradaki adım: senaryo-claude.js" der; anahtar yoksa o adımı atla, senaryoyu kendin yaz.
 - Senaryoyu yazdıktan sonra `node ai-kalip-kontrol.js <is>` çalıştır (ücretsiz, 10 dil): "oyun değişti", "Here's the thing" gibi yapay zekâ kalıplarını gösterir; bulduklarını somut gerçekle (araç adı, rakam, ne değişti) yeniden yaz. İlk cümle için kalıplar: `node ai-kalip-kontrol.js --kancalar tr`. Yazım ve çekim kuralları (tek dönüş, %30 kes, somutluk testi, bir ana kamera hareketi): `docs/YAZIM-VE-CEKIM-REHBERI.md`.
+- **Hook (ilk cümle / başlık / X postu):** senaryo bitince `node hook.js <is>` çalıştır (ücretsiz, yerel): açılışı ve YouTube başlığını puanlar (selamla açılış, 10 kelimeyi aşan ilk cümle, 55 karakteri aşan başlık, kesin sayının yokluğu, aşınmış kalıp). Uyarı varsa ilk cümleyi yeniden yaz: kanıt → vaat → plan sırası, ilk kelime konunun kendisi, kanıtı UYDURMA. Kalıplar: `node hook.js kaliplar tiktok|reels|short|long|x` (Instagram = `reels`, YouTube başlığı = `long`); tek cümle: `node hook.js denetle tiktok "metin"`; X postu: `node hook.js denetle x "post"`. Sonuç `YAYIN-PAKETI.md`'ye de yazılır. Veri: hook-kutuphanesi (avenoxai, CC BY 4.0, `docs/ATIF-hook-kutuphanesi.md`).
 
 **Senaryoyu SEN yaz** (anahtar gerekmez) ve şu dosyaya kaydet: `uretim/<is>/Voice/SESLENDIRME-TAM-METIN.txt`
 - Yalnızca okunacak düz anlatım metni. Başlık, sahne yönergesi, köşeli parantez, emoji YOK.

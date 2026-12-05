@@ -8,6 +8,7 @@ Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanı
 |---|---|---|---|
 | [cinecode](https://github.com/sarpstar/cinecode) (Sarp Yıldız) | MIT (stil kütüphanesinin bir kısmı LemoLab, MIT) | `.claude/skills/cinecode/` içinde değiştirilmeden; `npm run cinecode-guncelle` ile güncellenir | [`docs/ATIF-cinecode.md`](docs/ATIF-cinecode.md) |
 | [motionforge](https://github.com/aykutucesai/motionforge) (Aykut Üçeş) | MIT | Yasak kalıp/kanca listeleri ve 3B sahne fikri; kod yeniden yazıldı | [`docs/ATIF-motionforge.md`](docs/ATIF-motionforge.md) |
+| [hook-kutuphanesi](https://github.com/avenoxai/hook-kutuphanesi) (avenoxai) | CC BY 4.0 | Hook mekanizmaları, TikTok/Reels/Shorts/YouTube/X kalıpları ve kontrol listesi `data/hooklar.json` içinde (JSON'a çevrildi, Türkçe metin değişmedi); `hook.js` ve senaryo istemi kullanır | [`docs/ATIF-hook-kutuphanesi.md`](docs/ATIF-hook-kutuphanesi.md) |
 | [Lensfun](https://github.com/lensfun/lensfun) | Veritabanı CC BY-SA 3.0, kütüphane LGPL-3.0 | Depoya girmez; `lens-kur` kullanıcının makinesine indirir, ffmpeg `lensfun` filtresiyle uygulanır | [`docs/ATIF-lensfun.md`](docs/ATIF-lensfun.md) |
 | [three.js](https://github.com/mrdoob/three.js) | MIT | 3B sahneler (`sahne3d/`) ve cinecode filmleri çizilirken CDN'den ya da npm'den yüklenir | |
 | [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript), [msedge-tts](https://github.com/Migushthe2nd/MsEdgeTTS), [ws](https://github.com/websockets/ws) | MIT | npm bağımlılıkları (`package.json`) | |

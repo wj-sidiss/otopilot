@@ -1,0 +1,1034 @@
+{
+  "surum": 1,
+  "kaynak": {
+    "ad": "hook-kutuphanesi",
+    "url": "https://github.com/avenoxai/hook-kutuphanesi",
+    "sahip": "avenoxai",
+    "lisans": "CC-BY-4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commit": "749bce98618fc2406646f99cf136a26b9b3be818",
+    "alindi": "2026-12-05",
+    "degisiklik": "Markdown tabloları ve maddeler JSON'a çevrildi; Türkçe metin değiştirilmedi. Örnek cümlelerin dış tırnakları atıldı, [K..] işaretleri dizi oldu.",
+    "not": "Kalıplar ve örnekler derleyicinin Türkçe uyarlamasıdır; kaynak gösterilen makale/post/videoların hakları kendi sahiplerinde. Rakam iddiaları yazarların beyanıdır, doğrulanmadı."
+  },
+  "dil": "tr",
+  "mekanizmalar": [
+    {
+      "no": 1,
+      "ad": "Zihin okuma",
+      "ne_yapar": "Okurun davranışını ona geri söyler. \"Bu ben\" dedirtir.",
+      "ornek": "Promptu yazıyorsun, çıktı kötü geliyor, bir daha yazıyorsun. Sorun prompt değil.",
+      "kaynak": [
+        "K15"
+      ]
+    },
+    {
+      "no": 2,
+      "ad": "Ortak düşman",
+      "ne_yapar": "Okurla aynı tarafa geçer: karşıda bir sektör, bir alışkanlık, bir yanlış tavsiye var.",
+      "ornek": "Kurs satanların sana söylemediği: bunun için kursa gerek yok.",
+      "kaynak": [
+        "K15",
+        "K2"
+      ]
+    },
+    {
+      "no": 3,
+      "ad": "Ödünç kanıt",
+      "ne_yapar": "Güveni başka yerden alır: rakam, araştırma, tanınan isim, harcanan saat.",
+      "ornek": "200 saat ajan çalıştırdım. İşe yarayan 4 şey çıktı.",
+      "kaynak": [
+        "K15",
+        "K4",
+        "K3"
+      ]
+    },
+    {
+      "no": 4,
+      "ad": "İsimli vaat",
+      "ne_yapar": "Soruna isim koyar, çözüm için bir mekanizma vaat eder.",
+      "ornek": "Buna bağlam çürümesi deniyor. Düzeltmesi iki satır.",
+      "kaynak": [
+        "K15"
+      ]
+    },
+    {
+      "no": 5,
+      "ad": "Ters hüküm",
+      "ne_yapar": "Herkesin tekrarladığı tavsiyenin tersini söyler.",
+      "ornek": "Daha uzun prompt daha iyi sonuç vermiyor.",
+      "kaynak": [
+        "K15",
+        "K4"
+      ]
+    },
+    {
+      "no": 6,
+      "ad": "Merak boşluğu",
+      "ne_yapar": "Bir şeyin var olduğunu söyler, ne olduğunu söylemez.",
+      "ornek": "Bu ayarı kapalı tutan herkes aynı hatayı alıyor.",
+      "kaynak": [
+        "K15",
+        "K4",
+        "K7"
+      ]
+    },
+    {
+      "no": 7,
+      "ad": "Etiketleme",
+      "ne_yapar": "Okura bir kimlik verir. Kabul eden de reddeden de okur.",
+      "ornek": "Hala her şeyi elle kopyalıyorsan sen kullanıcısın, operatör değilsin.",
+      "kaynak": [
+        "K15",
+        "K2"
+      ]
+    },
+    {
+      "no": 8,
+      "ad": "Hikaye girişi",
+      "ne_yapar": "Tek cümlelik kişisel sahne. Devamı merak ettirir.",
+      "ornek": "Geçen ay bir ajanı gece açık unuttum.",
+      "kaynak": [
+        "K15"
+      ]
+    },
+    {
+      "no": 9,
+      "ad": "Çerçeve",
+      "ne_yapar": "Konuyu seviyeye, merdivene, isimli yönteme çevirir. Okur kendini bir basamağa koyar.",
+      "ornek": "Ajan kullanmanın 5 seviyesi var. Çoğu kişi ikincide kalıyor.",
+      "kaynak": [
+        "K15",
+        "K6"
+      ]
+    },
+    {
+      "no": 10,
+      "ad": "Bedel",
+      "ne_yapar": "Beklemenin ya da yanlış yapmanın maliyetini gösterir.",
+      "ornek": "Bunu yapmadığın her hafta aynı işi iki kez yapıyorsun.",
+      "kaynak": [
+        "K15",
+        "K2",
+        "K4"
+      ]
+    }
+  ],
+  "mekanizma_secimi": [
+    "İyi post ya da başlık bunlardan iki üçünü üst üste koyar [K4]. Örnek: ödünç kanıt + merak boşluğu (\"200 saat çalıştırdım, işe yarayan tek ayar şu\").",
+    "Öğreten içerikte bir isteği engelleyen acıyı tetikle, eğlendiren içerikte cevapsız bir soru bırak [K9].",
+    "Bedel ve risk, zaferden daha çok tıklanıyor. Şartı var: içerik o bedeli gerçekten göstermeli [K2].",
+    "Kanıt, vaatten önce gelsin. Önce \"niye seni dinleyeyim\", sonra \"ne alacağım\" [K2] [K3]."
+  ],
+  "kisa_video": {
+    "kurallar": [
+      "\"Selam arkadaşlar, bu videoda\" açılışı şekil olarak yanlış. İlk kelime konunun kendisi olmalı.",
+      "Kayıt başındaki nefesi ve boşluğu kes. Video konuşmanın ortasında başlıyormuş gibi olsun.",
+      "Uzun videodan kesit çıkarıyorsan kesiti cümlenin ilk hecesinden başlat.",
+      "[K11] aynı şeyi uzun video için söylüyor: ilk 5 saniye, izleyiciye aradığını alacağını kanıtlar. Selamlaşma yok, doğrudan konu."
+    ],
+    "acilis_sirasi": [
+      {
+        "ad": "Kanıt",
+        "aciklama": "niye seni dinleyeyim. İlk 2 saniyede, hem görüntüde hem sözde."
+      },
+      {
+        "ad": "Vaat",
+        "aciklama": "bu videodan ne alacağım."
+      },
+      {
+        "ad": "Plan",
+        "aciklama": "nasıl anlatacaksın."
+      }
+    ],
+    "kaliplar": [
+      {
+        "no": 1,
+        "kalip": "Sonucu göster, sonra anlat",
+        "ornek": "Bu siteyi 40 dakikada yaptım.",
+        "mekanizma": "ödünç kanıt"
+      },
+      {
+        "no": 2,
+        "kalip": "Hatayı söyle",
+        "ornek": "Bu ayar açıksa paran boşa gidiyor.",
+        "mekanizma": "bedel"
+      },
+      {
+        "no": 3,
+        "kalip": "Ters hüküm",
+        "ornek": "Uzun prompt daha iyi sonuç vermiyor.",
+        "mekanizma": "ters hüküm"
+      },
+      {
+        "no": 4,
+        "kalip": "Sayı ile başla",
+        "ornek": "Üç ajan, tek görev, biri çuvalladı.",
+        "mekanizma": "merak boşluğu"
+      },
+      {
+        "no": 5,
+        "kalip": "Davranışı geri söyle",
+        "ornek": "Çıktıyı kopyalıyorsun, yapıştırıyorsun, hata alıyorsun.",
+        "mekanizma": "zihin okuma"
+      },
+      {
+        "no": 6,
+        "kalip": "Soru",
+        "ornek": "Ajan gece boyu çalışırsa ne olur?",
+        "mekanizma": "merak boşluğu"
+      },
+      {
+        "no": 7,
+        "kalip": "Kıyas",
+        "ornek": "Aynı görev: biri 2 dakika, biri 20.",
+        "mekanizma": "merak boşluğu"
+      },
+      {
+        "no": 8,
+        "kalip": "Sahne",
+        "ornek": "Sabah kalktım, ajan 14 dosya yazmış.",
+        "mekanizma": "hikaye girişi"
+      },
+      {
+        "no": 9,
+        "kalip": "Etiket",
+        "ornek": "Bunu yapıyorsan hala acemisin.",
+        "mekanizma": "etiketleme"
+      },
+      {
+        "no": 10,
+        "kalip": "Yasak",
+        "ornek": "Bunu ajana asla yaptırma.",
+        "mekanizma": "bedel"
+      },
+      {
+        "no": 11,
+        "kalip": "Süre vaadi",
+        "ornek": "30 saniyede göstereyim.",
+        "mekanizma": "isimli vaat"
+      },
+      {
+        "no": 12,
+        "kalip": "Seviye",
+        "ornek": "Bu, üçüncü seviye. Çoğu kişi birincide.",
+        "mekanizma": "çerçeve"
+      }
+    ],
+    "emek_goster": "İnsan, yapılırken gördüğü işe daha çok değer veriyor [K2]. Yalnız sonucu değil süreci göster: kaç gün, kaç saat, kaç deneme. Bu sayı açılış cümlesine ya da ekrandaki yazıya girebilir.",
+    "olcum": "[K12] kaynağı 694 kısa video açılışını ölçmüş. Konuşmayla başlayanların yüzde 81'inde ilk kelime yarım saniye içinde çıkıyor; 228 ölçümde medyan 0,18 saniye."
+  },
+  "x_post": {
+    "kumeler": [
+      {
+        "ad": "Öğret: nasıl yapılır",
+        "kaliplar": [
+          {
+            "no": 1,
+            "kalip": "[Şeyleri] değer mi diye sıraladım",
+            "ornek": "Kullandığım 9 AI aboneliğini değer mi diye sıraladım.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 2,
+            "kalip": "[Araç] ile ilk [sonuç] nasıl alınır",
+            "ornek": "Claude Code ile ilk çalışan uygulamanı nasıl çıkarırsın.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 3,
+            "kalip": "[Konu]da gülünç derecede iyi olmak için [N] rehber",
+            "ornek": "Prompt yazmada gülünç derecede iyi olmak için 6 rehber.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 4,
+            "kalip": "[Konu]nun ilkeleri",
+            "ornek": "Ajanla çalışmanın 7 ilkesi.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 5,
+            "kalip": "[Şey] (gerçekte) nasıl çalışır",
+            "ornek": "Bağlam penceresi gerçekte nasıl çalışır.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 6,
+            "kalip": "[Aracı] [iş] için öyle kullan ki haksız avantaj gibi gelsin",
+            "ornek": "Bu modeli araştırma için öyle kullan ki kopya çekiyormuş gibi hissedersin.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 7,
+            "kalip": "[Herkesin şart sandığı adım] olmadan [istenen şey]",
+            "ornek": "Kod bilmeden çalışan bir araç yayınlamak.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 8,
+            "kalip": "[N] dakikada [konu]: bilmen gereken her şey",
+            "ornek": "5 dakikada MCP: bilmen gereken her şey.",
+            "kaynak": [
+              "K1",
+              "K5"
+            ]
+          },
+          {
+            "no": 9,
+            "kalip": "[Konu] 101",
+            "ornek": "Ajan ekibi 101.",
+            "kaynak": [
+              "K1"
+            ]
+          }
+        ]
+      },
+      {
+        "ad": "Kanıtla: yaptım, işte sonuç",
+        "kaliplar": [
+          {
+            "no": 10,
+            "kalip": "[Araçla] [süre]de [somut şey] kurdum. İşte nasıl",
+            "ornek": "Tek modelle 40 dakikada site kurdum. İşte adımlar.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 11,
+            "kalip": "[Şeyi] kurdum. Bugün olsa [N] günde şöyle yeniden kurardım",
+            "ornek": "Bu sistemi 3 ayda kurdum. Bugün olsa 5 günde şöyle kurardım.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 12,
+            "kalip": "[İşi] bıraktım, [araca] verdim. Şu çıktı",
+            "ornek": "Kurguyu bıraktım, ajana verdim. Çıkan şey bu.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 13,
+            "kalip": "[N] [şeyi] inceledim. Bulduğum bu",
+            "ornek": "400 açılış cümlesi inceledim. Tutanların ortak yanı şu.",
+            "kaynak": [
+              "K3",
+              "K5"
+            ]
+          },
+          {
+            "no": 14,
+            "kalip": "[Süre] boyunca [şeyi] denedim. Olan bu",
+            "ornek": "Bir ay boyunca hiç elle kod yazmadım. Olan bu.",
+            "kaynak": [
+              "K5",
+              "K6"
+            ]
+          },
+          {
+            "no": 15,
+            "kalip": "[Şeye] [tutar] ödedim. Değdi mi",
+            "ornek": "Bu aboneliğe bir yıl para ödedim. Değdi mi, rakamlarla.",
+            "kaynak": [
+              "K5"
+            ]
+          },
+          {
+            "no": 16,
+            "kalip": "[Konu] hakkında yanılmışım",
+            "ornek": "Bu model hakkında yanılmışım.",
+            "kaynak": [
+              "K5"
+            ]
+          }
+        ]
+      },
+      {
+        "ad": "Durdur: kıyas, uyarı, ters hüküm",
+        "kaliplar": [
+          {
+            "no": 17,
+            "kalip": "[Şeyi] öğrenmek bugün, [yıl]da [bilinen fırsatı] yakalamak gibi",
+            "ornek": "Ajan kurmayı öğrenmek bugün, 2010'da web sitesi yapmayı bilmek gibi.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 18,
+            "kalip": "[Şunu] yapıyorsan lütfen şu tek adımı at",
+            "ornek": "Her sohbette her şeyi baştan anlatıyorsan lütfen şu tek dosyayı yaz.",
+            "kaynak": [
+              "K1"
+            ]
+          },
+          {
+            "no": 19,
+            "kalip": "[Şu] sensen, bu senin için",
+            "ornek": "Fikri var ama kodu yok diyorsan, bu senin için.",
+            "kaynak": [
+              "K1",
+              "K6"
+            ]
+          },
+          {
+            "no": 20,
+            "kalip": "[Yaygın tavsiye] yanlış. Doğrusu şu",
+            "ornek": "Modele rol vermek artık işe yaramıyor. İşe yarayan şu.",
+            "kaynak": [
+              "K15",
+              "K4"
+            ]
+          },
+          {
+            "no": 21,
+            "kalip": "[Şunu] bırak. Yerine bunu yap",
+            "ornek": "Uzun prompt yazmayı bırak. Yerine örnek ver.",
+            "kaynak": [
+              "K5",
+              "K6"
+            ]
+          },
+          {
+            "no": 22,
+            "kalip": "[Konu] hakkında kimsenin söylemediği",
+            "ornek": "Ajan ekipleri hakkında kimsenin söylemediği: çoğu zaman tek ajan yetiyor.",
+            "kaynak": [
+              "K5",
+              "K6"
+            ]
+          },
+          {
+            "no": 23,
+            "kalip": "[Şeyin] sonu",
+            "ornek": "Elle test yazmanın sonu.",
+            "kaynak": [
+              "K5",
+              "K6"
+            ]
+          },
+          {
+            "no": 24,
+            "kalip": "[Şey]in gizli maliyeti",
+            "ornek": "Ücretsiz modelin gizli maliyeti.",
+            "kaynak": [
+              "K5"
+            ]
+          }
+        ]
+      }
+    ],
+    "etiketler": [
+      {
+        "no": 25,
+        "aile": "Sert gerçek",
+        "etiket": "Acı gerçek:",
+        "kaynak": [
+          "K3"
+        ]
+      },
+      {
+        "no": 26,
+        "aile": "Geç öğrenilen ders",
+        "etiket": "Keşke bir yıl önce bilseydim:",
+        "kaynak": [
+          "K3"
+        ]
+      },
+      {
+        "no": 27,
+        "aile": "Hatırlatma",
+        "etiket": "Kendime not:",
+        "kaynak": [
+          "K3"
+        ]
+      },
+      {
+        "no": 28,
+        "aile": "Gözlem",
+        "etiket": "Fark ettiğim bir örüntü:",
+        "kaynak": [
+          "K3"
+        ]
+      },
+      {
+        "no": 29,
+        "aile": "Değeri bilinmeyen",
+        "etiket": "Hafife alınan beceri:",
+        "kaynak": [
+          "K3"
+        ]
+      },
+      {
+        "no": 30,
+        "aile": "Ölçüm",
+        "etiket": "Ölçtüm:",
+        "kaynak": [
+          "uyarlama"
+        ]
+      }
+    ],
+    "etiket_uyarisi": "Uyarı: bu etiketler İngilizce kişisel gelişim dilinden geliyor. Türkçeye birebir çevrilince vaaz gibi durur. Hazır listeden almak yerine kendi konuşma dilinden iki üç etiket seç ve hep onları kullan.",
+    "kurallar": [
+      "İki uç çalışıyor: çok yoğun, kaydedilecek döküm ya da kısa, keskin hüküm. Orta boy açıklama postu en zayıf yer.",
+      "Yanıt ve postta geçirilen süre, beğeniden daha ağır sayılıyor.",
+      "İlk bir iki saat postun ne kadar gideceğini belirliyor. Atıp kaybolma, yanıtlarda kal.",
+      "\"Ne düşünüyorsunuz?\" ile bitirme.",
+      "Büyük hesabı değil outlier'ı incele: normalde 2 bin alan küçük hesap 300 bin aldıysa o kitle değil, fikir.",
+      "Her posta 3 hook yaz, kendi tıklayacağını tut [K1] [K3]."
+    ]
+  },
+  "youtube": {
+    "aileler": [
+      {
+        "no": 1,
+        "ad": "Gizli gerçek",
+        "tetik": "merak",
+        "pay": 30,
+        "oz": "Herkesin atladığı kısmı vaat et",
+        "kaliplar": [
+          {
+            "no": 1,
+            "kalip": "[Konu] hakkında kimsenin söylemediği",
+            "ornek": "Ajan ekipleri hakkında kimsenin söylemediği"
+          },
+          {
+            "no": 2,
+            "kalip": "[Olayın] asıl nedeni",
+            "ornek": "Modelin birden kötüleşmesinin asıl nedeni"
+          },
+          {
+            "no": 3,
+            "kalip": "[Şirket] aslında nasıl para kazanıyor",
+            "ornek": "Ücretsiz AI araçları aslında nasıl para kazanıyor"
+          },
+          {
+            "no": 4,
+            "kalip": "[Gündelik şey] aslında nasıl çalışıyor",
+            "ornek": "Sohbet hafızası aslında nasıl çalışıyor"
+          },
+          {
+            "no": 5,
+            "kalip": "[Konu]nun karanlık yüzü",
+            "ornek": "Otomasyonun karanlık yüzü"
+          },
+          {
+            "no": 6,
+            "kalip": "[Şeyin] gizli maliyeti",
+            "ornek": "Ucuz modelin gizli maliyeti"
+          },
+          {
+            "no": 7,
+            "kalip": "[Ürün]: kullanmadığın gizli özellikler",
+            "ornek": "Claude Code: kullanmadığın 7 özellik"
+          },
+          {
+            "no": 8,
+            "kalip": "[Konunun] anlatılmamış hikayesi",
+            "ornek": "İlk kod ajanının anlatılmamış hikayesi"
+          }
+        ],
+        "not": "\"Aslında\" ve \"asıl\" kelimeleri, bilinen cevabın eksik olduğunu ima eder. Tek kelimeyle iş görür."
+      },
+      {
+        "no": 2,
+        "ad": "Kestirme",
+        "tetik": "dönüşüm",
+        "pay": 22,
+        "oz": "Küçük, kesin bir zaman karşılığında büyük sonuç",
+        "kaliplar": [
+          {
+            "no": 9,
+            "kalip": "Bana [N] dakika ver, [beceride] iyi olacaksın",
+            "ornek": "Bana 12 dakika ver, prompt yazmayı çözeceksin"
+          },
+          {
+            "no": 10,
+            "kalip": "[N] yıllık [konu] bilgisi [N] dakikada",
+            "ornek": "2 yıllık ajan tecrübesi 15 dakikada"
+          },
+          {
+            "no": 11,
+            "kalip": "[Konu] zor, ta ki [şunu] öğrenene kadar",
+            "ornek": "Ajan kurmak zor, ta ki şu dosyayı yazana kadar"
+          },
+          {
+            "no": 12,
+            "kalip": "[Hedefe] ulaşmanın en kolay yolu",
+            "ornek": "İlk uygulamanı yayınlamanın en kolay yolu"
+          },
+          {
+            "no": 13,
+            "kalip": "Her [kategori] [N] dakikada açıklandı",
+            "ornek": "Her AI modeli 10 dakikada açıklandı"
+          },
+          {
+            "no": 14,
+            "kalip": "[Konu]: sıfırdan başlayanlar için tam rehber",
+            "ornek": "Ajanlar: sıfırdan başlayanlar için tam rehber"
+          },
+          {
+            "no": 15,
+            "kalip": "[Hedefe] GERÇEKTEN nasıl ulaşılır",
+            "ornek": "AI ile gerçekten nasıl ürün çıkarılır"
+          }
+        ],
+        "not": "Kesin dakika sayısı işi küçük gösterir. \"Birkaç dakika\" değil \"12 dakika\"."
+      },
+      {
+        "no": 3,
+        "ad": "Senin yerine denedim",
+        "tetik": "deney",
+        "pay": 17,
+        "oz": "Riski sen alırsın, izleyici sonucu görür",
+        "kaliplar": [
+          {
+            "no": 16,
+            "kalip": "[Şeyi] [süre] denedim. Olan bu",
+            "ornek": "Bir ay sadece ajanla çalıştım. Olan bu"
+          },
+          {
+            "no": 17,
+            "kalip": "Kendime [N] gün verdim: [iddialı hedef]",
+            "ornek": "Kendime 7 gün verdim: sıfırdan uygulama"
+          },
+          {
+            "no": 18,
+            "kalip": "[Kısa sürede] [etkileyici şey] yaptım",
+            "ornek": "40 dakikada site yaptım ve yayına aldım"
+          },
+          {
+            "no": 19,
+            "kalip": "Her [kategoriyi] test ettim",
+            "ornek": "Her kod ajanını aynı görevle test ettim"
+          },
+          {
+            "no": 20,
+            "kalip": "Sen uğraşma diye [şeyi] denedim",
+            "ornek": "Sen uğraşma diye 6 ücretli planı denedim"
+          },
+          {
+            "no": 21,
+            "kalip": "[Şeye] [tutar] ödedim. Olan bu",
+            "ornek": "En pahalı plana para verdim. Olan bu"
+          },
+          {
+            "no": 22,
+            "kalip": "Viral olan [şeyi] test ettim",
+            "ornek": "Herkesin paylaştığı o promptu test ettim"
+          },
+          {
+            "no": 23,
+            "kalip": "[N] [şeyi] inceledim. Bulduğum bu",
+            "ornek": "100 sistem promptu inceledim. Bulduğum bu"
+          }
+        ],
+        "not": "Uzun süre ya da gerçek para, işi ciddiye aldığını gösterir. \"Olan bu\" sonucu saklar."
+      },
+      {
+        "no": 4,
+        "ad": "Uyarı",
+        "tetik": "kayıp korkusu",
+        "pay": 10,
+        "oz": "İzleyiciye şu an yaptığı bir şeyin yanlış olduğunu söyle",
+        "kaliplar": [
+          {
+            "no": 24,
+            "kalip": "[Alışkanlığı] bırak (yerine bunu yap)",
+            "ornek": "Uzun prompt yazmayı bırak (yerine bunu yap)"
+          },
+          {
+            "no": 25,
+            "kalip": "[Konu]da 1 numaralı hata",
+            "ornek": "Ajan kurarken yapılan 1 numaralı hata"
+          },
+          {
+            "no": 26,
+            "kalip": "Hala [şeyi] yapamamanın nedeni",
+            "ornek": "Ajanın hala saçmalamasının nedeni"
+          },
+          {
+            "no": 27,
+            "kalip": "[Ürünü] almadan önce bunu izle",
+            "ornek": "Bu aboneliği almadan önce bunu izle"
+          },
+          {
+            "no": 28,
+            "kalip": "[Şeyin] yüzde [N]'ini boşa harcıyorsun",
+            "ornek": "Bağlam pencerenin yarısını boşa harcıyorsun"
+          },
+          {
+            "no": 29,
+            "kalip": "Artık parana değmeyen [N] şey",
+            "ornek": "Artık parana değmeyen 5 AI aracı"
+          },
+          {
+            "no": 30,
+            "kalip": "[Şeyi] neden asla yapmamalısın",
+            "ornek": "Ajana neden asla tam yetki vermemelisin"
+          }
+        ],
+        "not": "Dikkat çeken ayrıntı: en iyi örnekte çözüm başlığın içinde, parantezde duruyor."
+      },
+      {
+        "no": 5,
+        "ad": "Sırala ve kıyasla",
+        "tetik": "tartışma",
+        "pay": 8,
+        "oz": "Bir tartışmayı bitir, yorumlarda yenisini başlat",
+        "kaliplar": [
+          {
+            "no": 31,
+            "kalip": "[Kategori]nin 7 seviyesi",
+            "ornek": "Ajan kullanmanın 7 seviyesi"
+          },
+          {
+            "no": 32,
+            "kalip": "Her [kategori], en kötüden en iyiye",
+            "ornek": "Her kod ajanı, en kötüden en iyiye"
+          },
+          {
+            "no": 33,
+            "kalip": "[A] mı [B] mi: [yıl]da hangisi",
+            "ornek": "Claude Code mu Codex mi: hangisi"
+          },
+          {
+            "no": 34,
+            "kalip": "[Şey] hala değer mi?",
+            "ornek": "Bu abonelik hala değer mi?"
+          }
+        ],
+        "not": "Seviye kalıbında izleyici kendini bir basamağa koyar. Sıralamada herkes en az bir sıraya itiraz eder; yorumlar oradan gelir."
+      },
+      {
+        "no": 6,
+        "ad": "Tek izleyiciye konuş",
+        "tetik": "kimlik",
+        "pay": 7,
+        "oz": "Bir yaşı, ruh halini ya da anı adıyla çağır",
+        "kaliplar": [
+          {
+            "no": 35,
+            "kalip": "[Şu durumdaysan] bunu izle",
+            "ornek": "Kod bilmiyorsan ve bir fikrin varsa bunu izle"
+          },
+          {
+            "no": 36,
+            "kalip": "[Tembel] değilsin. [Asıl neden]",
+            "ornek": "Yavaş değilsin. Yanlış aracı kullanıyorsun"
+          },
+          {
+            "no": 37,
+            "kalip": "[Aşamadan] önce bilmek istediğim [N] şey",
+            "ornek": "İlk ajanımı kurmadan önce bilmek istediğim 5 şey"
+          }
+        ],
+        "not": "Özgün ailede yaş üzerinden gidiyor (\"şu yaştayım, şu yaştaysan izle\"). Yaş yerine seviye ya da rol koyabilirsin."
+      },
+      {
+        "no": 7,
+        "ad": "Büyük kırılma",
+        "tetik": "bedel",
+        "pay": 6,
+        "oz": "Bir şey bitti ya da bir şey başladı",
+        "kaliplar": [
+          {
+            "no": 38,
+            "kalip": "[Şeyin] sonu",
+            "ornek": "Elle kod yazmanın sonu"
+          },
+          {
+            "no": 39,
+            "kalip": "[Konu]da yeni dönem başladı",
+            "ornek": "Açık modellerde yeni dönem başladı"
+          },
+          {
+            "no": 40,
+            "kalip": "Herkes neden birden [şunu] yapıyor",
+            "ornek": "Herkes neden birden kendi ajanını kuruyor"
+          }
+        ],
+        "not": "Dört kelime, tek iddia. Seven de sevmeyen de tıklar. \"Her şeyi değiştirdi\" kalıbı da bu ailede ama AI konularında çok kullanıldı, aşındı."
+      }
+    ],
+    "hatalar": [
+      {
+        "no": 1,
+        "hata": "Tıklamak için sebep vermemek",
+        "duzeltme": "Başlık bir soru bıraksın. \"Şunu denedim\" yerine içinde niye, ne oldu, değdi mi sorularını taşıyan bir cümle."
+      },
+      {
+        "no": 2,
+        "hata": "Kanıtlanmış olanı kullanmamak",
+        "duzeltme": "Outlier bul (kanal ortalamasının çok üstündeki video), başlığı iskeletine indir, kendi konuna uygula."
+      },
+      {
+        "no": 3,
+        "hata": "Sıkıcı kelimeler",
+        "duzeltme": "Nişinin kendi güç kelimelerini bul: en iyi giden videolarda tekrar eden kelimelere bak."
+      },
+      {
+        "no": 4,
+        "hata": "Fazla uzun başlık",
+        "duzeltme": "55 karakterin altı. En önemli kelime başa; başlığın ilk yarısı tek başına anlaşılmalı, çünkü bazı cihazlarda gerisi kesiliyor."
+      },
+      {
+        "no": 5,
+        "hata": "Çalışmayan başlıkta ısrar",
+        "duzeltme": "İlk 24 saatte hem tıklama oranı hem gösterim ortalamanın altındaysa değiştir. Başlık değiştirmek kapak değiştirmekten kolay."
+      }
+    ],
+    "turkce_notu": "Türkçe kelimeler uzun, 55 karakter İngilizceden çabuk doluyor. Hükmü ve ana kelimeyi başa al.",
+    "baslik_ve_kapak": [
+      "Göz sırası: kapak, başlık, tekrar kapak. Kapak durdurur, başlık değeri söyler, göz kapağa dönüp vaadin desteklenip desteklenmediğine bakar [K9].",
+      "Kapak yazısı başlığı tekrar etmesin; ikinci bir cümle söylesin [K9].",
+      "Yeni arayüzlerde başlık küçülüyor. Kapak, başlık okunmadan da merak üretmeli [K8].",
+      "Başlığın söylediğini videoda ver. İzlenme süresi düşerse video yeni kişilere gösterilmez [K11]."
+    ]
+  },
+  "kontrol": {
+    "vaat_testi": "Hook bir vaattir. Okura \"devamına bakarsam ne alacağım\" sorusunun cevabını verir [K3]. Cevap yoksa elindeki hook değil, yalnızca bir cümle. Soru: Vaat ne? Basarsam ne alacağım?",
+    "denklem": {
+      "formul": "Virallik = (Fayda x İlgi x Güvenilirlik) / Algılanan emek",
+      "degiskenler": [
+        {
+          "ad": "Güvenilirlik",
+          "soru": "Seni niye dinleyeyim?",
+          "nasil": "Rakam ver. Otorite ödünç al. Kendi deneyimini söyle. Aşırı olması gerekmez."
+        },
+        {
+          "ad": "Fayda",
+          "soru": "Bana ne?",
+          "nasil": "Sonuca odaklan. Duyguya seslen. \"Ee, yani?\" sorusunu cevap bitene kadar sor; en dipteki cevap asıl fayda."
+        },
+        {
+          "ad": "İlgi",
+          "soru": "Kime söylüyorsun?",
+          "nasil": "Okura doğrudan seslen. Gündemdeki kaygıya bağla. Onun kelimeleriyle yaz, jargonu at."
+        },
+        {
+          "ad": "Algılanan emek",
+          "soru": "Ne kadar kolay?",
+          "nasil": "Basitleştir. \"İşi ben yaptım\" de. Benzer birinin sonucunu göster. Kısa cümleyle başla."
+        }
+      ],
+      "not": "Küçük ama işe yarar bir ayrıntı: \"43 madde\" ödev gibi durur, \"30 günde adım adım\" yapılabilir gibi. Sayı büyüdükçe algılanan emek artar."
+    },
+    "hizli_kapi": [
+      "kime",
+      "ne alacak",
+      "niye ben",
+      "ne kadar kolay"
+    ],
+    "isim_testi": "Adını ve fotoğrafını kapat. Yazının senin olduğu anlaşılıyor mu? Rakibinin adını koyunca cümle hala tutuyorsa fazla genel [K2] [K3] [K4]. Çaresi: yalnız kendi yaşadığından çıkan içgörüyü yaz, kendi terimlerini kullan, postun içine kendi hikayeni koy. Not: bu test üç kaynakta da geçiyor ama üçü de aynı çevreden. Üç bağımsız kanıt değil, yayılmış tek fikir.",
+    "ai_isaretleri": [
+      "İki önerme, ardından \"X ile Y arasındaki fark bu\" kalıbı.",
+      "Yalnız karşıtlık olsun diye kurulmuş karşıtlık. Cümle kulağa hoş gelir, bir şey söylemez.",
+      "Uzun tire.",
+      "Tanıdık kelime yığını: büyüme, konfor alanı, yüzde 99, mentor.",
+      "Motivasyon posteri tonu. Vaaz verir, ne yapacağını söylemez."
+    ],
+    "belirsiz_duzeltme": [
+      "Yazmadan önce sor: ne demeye çalışıyorum?",
+      "Tanım isteyen her kelimeyi somut bir şeyle değiştir. \"Verimli\" yerine \"günde 2 saat\".",
+      "Tek postta tek fikir.",
+      "Okura ne istediğini söyleme; gözlem olarak kur.",
+      "Akılda kalan bir cümleyle bitir."
+    ],
+    "merak_yollari": [
+      "soru sor",
+      "bilgiyi ertele",
+      "zor bir kavramı sadeleştir",
+      "okurun kafasına gir",
+      "gerilim kur"
+    ],
+    "cerceveler": [
+      {
+        "ad": "Kazanç",
+        "ornek": "Bu ayarla aynı işi yarı sürede bitirirsin."
+      },
+      {
+        "ad": "Kayıp",
+        "ornek": "Bu ayar kapalıysa her gün bir saat kaybediyorsun."
+      },
+      {
+        "ad": "Ders",
+        "ornek": "Bir ay bu ayarı kapalı tuttum. Öğrendiğim şu."
+      }
+    ],
+    "surec": [
+      "Beğendiğin hook'ları biriktir. Her biri için neden tuttuğunu yaz, kalıba çevir, bir iki varyasyon dene.",
+      "Her posta 3 hook yaz, en iyisini seç.",
+      "Denklemle puanla. İki ek soru: merak uyandırıyor mu, net mi.",
+      "İsim testinden geçir.",
+      "Her partiden sonra en iyi 3 ve en kötü 3 posta bak, hook yapılarını karşılaştır."
+    ],
+    "yem_siniri": "Hook'un verdiği sözü içerik tutmuyorsa. Güçlü hook yem değildir; tutulmayan söz yemdir [K9].",
+    "yanliliklar": [
+      {
+        "no": 1,
+        "ad": "Negatiflik",
+        "oz": "Kötü gidebilecek şey, iyi gidenden çok dikkat çeker.",
+        "kullanim": "Zafer başlığını riske çevir: \"nasıl kurduk\" yerine \"neredeyse bitiren hata\". Öfke yemi değil, gerçek bedel."
+      },
+      {
+        "no": 2,
+        "ad": "Çerçeveleme",
+        "oz": "Aynı gerçek, sunuluşa göre kazanır ya da kaybeder.",
+        "kullanim": "Aynı fikri kazanç, kayıp ve ders olarak üç kez yaz."
+      },
+      {
+        "no": 3,
+        "ad": "Hale etkisi",
+        "oz": "İlk iyi izlenim geri kalan her şeyin notunu yükseltir.",
+        "kullanim": "Açılışta sıra: kanıt, vaat, plan. Kanıt ilk 2 saniyede."
+      },
+      {
+        "no": 4,
+        "ad": "Emek yanılsaması",
+        "oz": "İnsan, yapılırken gördüğü işe daha çok değer verir.",
+        "kullanim": "Gün, saat ya da deneme sayısını başlığa ya da kapağa koy."
+      },
+      {
+        "no": 5,
+        "ad": "Sakarlık etkisi",
+        "oz": "Hata sevimli kılar, ama ancak iyi olduğun bilindikten sonra.",
+        "kullanim": "Önce kanıt, sonra itiraf."
+      },
+      {
+        "no": 6,
+        "ad": "Von Restorff",
+        "oz": "Diğerlerine benzemeyen hatırlanır.",
+        "kullanim": "İsim testi: adın kapalıyken yazının senin olduğu anlaşılıyor mu."
+      },
+      {
+        "no": 7,
+        "ad": "Grup içi kayırma",
+        "oz": "İnsan kendi grubunu kayırır.",
+        "kullanim": "Topluluk ortak dildir. Tek bir iç şakayı ya da karakteri kitle geri kullanana kadar tekrarla."
+      },
+      {
+        "no": 8,
+        "ad": "IKEA etkisi",
+        "oz": "İnsan yapımına katıldığı şeye daha çok değer verir.",
+        "kullanim": "Sonraki konuyu oylat, kazananı çek, öneren yorumu sabitle."
+      }
+    ],
+    "tetikleyiciler": [
+      "merak",
+      "yenilik",
+      "özenme",
+      "kendini görme",
+      "sosyal itibar (paylaşan zeki görünür)",
+      "şaşırtma",
+      "tartışma",
+      "hayranlık",
+      "pratik değer",
+      "kimlik"
+    ],
+    "karar_akisi": [
+      {
+        "ad": "Görsel şok",
+        "aciklama": "kapak gözü yakalar."
+      },
+      {
+        "ad": "Değer avı",
+        "aciklama": "göz başlığa iner, \"bana ne var\" diye bakar."
+      },
+      {
+        "ad": "Doğrulama",
+        "aciklama": "göz kapağa döner, başlıktaki vaadin desteklenip desteklenmediğine bakar."
+      }
+    ],
+    "ortak_cizgi": [
+      "Bedel ve risk, zaferden iyi tıklanıyor. Şartı: içerik bedeli gerçekten göstermeli [K2] [K6].",
+      "Kanıt önce gelir, vaat sonra [K2] [K3].",
+      "Aynı fikri 3 sürüm yaz, yabancının duracağını seç [K1] [K2] [K3].",
+      "Hook bir vaattir; cevabı olmayan cümle hook değildir [K3].",
+      "Kesin rakam (dakika, gün, tutar, yüzde) inandırır [K5] [K3].",
+      "Kısa videoda ilk kelime yarım saniyeden önce [K12].",
+      "Sıfırdan başlama: outlier bul, iskeletini çıkar, mekanizmayı kendi konuna taşı [K7] [K8] [K4].",
+      "Kalıpların raf ömrü var; herkes kopyalayınca zayıflar [K10] [K4]."
+    ]
+  },
+  "kaynaklar": {
+    "K1": {
+      "ad": "BuzzMalx: 58 hook şablonu",
+      "link": "https://x.com/BuzzMalx/status/2126641168205467809"
+    },
+    "K2": {
+      "ad": "Tuan Le: hayran kitlesi kuran 8 bilişsel yanlılık",
+      "link": "https://x.com/tuanle/status/2128215753988165962"
+    },
+    "K3": {
+      "ad": "Jay Yang: viral hook nasıl yazılır",
+      "link": "https://x.com/Jayyanginspires/status/2120879387101008006"
+    },
+    "K4": {
+      "ad": "Prasad: X'te viral postun anatomisi",
+      "link": "https://x.com/theprasad_/status/2128143325631045927"
+    },
+    "K5": {
+      "ad": "Richard_YTS: 100 viral başlık formatı",
+      "link": "https://x.com/Richard_YTS/status/2122321468189295081"
+    },
+    "K6": {
+      "ad": "Richard_YTS: her zaman çalışan 7 viral format",
+      "link": "https://x.com/Richard_YTS/status/2128840524224467169"
+    },
+    "K7": {
+      "ad": "Aprilynne Alter: başlıkta 5 hata",
+      "link": "https://www.youtube.com/watch?v=cF0wTWOQE1s"
+    },
+    "K11": {
+      "ad": "Allison Baek: YouTube stratejisi",
+      "link": "https://www.youtube.com/watch?v=iIOKbmvRQSc"
+    },
+    "K12": {
+      "ad": "kumard3/viral-hooks-skill",
+      "link": "https://github.com/kumard3/viral-hooks-skill"
+    },
+    "K15": {
+      "ad": "\"X Content Playbook: 100 Hook Templates\"",
+      "link": null
+    },
+    "K8": {
+      "ad": "Aprilynne Alter: kapakta en sık verilen 6 not",
+      "link": "https://www.youtube.com/watch?v=KE4zqD0ONDI"
+    },
+    "K9": {
+      "ad": "Kallaway: karşı konulmaz kapak",
+      "link": "https://www.youtube.com/watch?v=Iqy644uOOqM"
+    },
+    "K10": {
+      "ad": "vidIQ: 2026'da öne çıkan kapak stilleri",
+      "link": "https://www.youtube.com/watch?v=Yv6RLQv889M"
+    },
+    "K13": {
+      "ad": "Possible_Ugwa: 15 kapak formatı",
+      "link": "https://x.com/Possible_Ugwa/status/2126862837259649521"
+    },
+    "K14": {
+      "ad": "TubeBuddy: 3 kapağın tasarımcı dökümü",
+      "link": "https://x.com/TubeBuddy/status/2126402948510949663"
+    }
+  }
+}
